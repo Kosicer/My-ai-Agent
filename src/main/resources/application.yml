@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: my-ai-agent
+  profiles:
+    active: local
+  # 新增数据库与PGVector配置开始
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:my_ai_agent}
+    username: ${DB_USERNAME:your_local_username} # 这里的默认值仅为本地开发提示，可被环境变量或profile文件覆盖
+    password: ${DB_PASSWORD:} # 密码应为空，强制从安全来源获取
+    driver-class-name: org.postgresql.Driver
+  ai:
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        dimensions: 1536
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+  # springdoc-openapi
+  springdoc:
+    swagger-ui:
+      path: /swagger-ui.html
+      tags-sorter: alpha
+      operations-sorter: alpha
+    api-docs:
+      path: /v3/api-docs
+    group-configs:
+      - group: 'default'
+        paths-to-match: '/**'
+        packages-to-scan: org.fan.myaiagent.controller
+  # knife4j???????????????
+  knife4j:
+    enable: true
+    setting:
+      language: zh_cn
+      # Advisor 的打印级别配置
+#logging:
+#  level:
+#    org.springframework.ai.chat.client.advisor.MyLoggerAdvisor: debug

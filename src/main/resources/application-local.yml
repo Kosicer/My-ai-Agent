@@ -1,0 +1,15 @@
+spring:
+  ai:
+    dashscope:
+      api-key: sk-2e6eb762968c48d5aed839d32a674f95
+      chat:
+        options:
+          model: qwen3-max
+    # 新增本地数据库配置
+  datasource:
+    url: jdbc:postgresql://rm-cn-u3h4qt8ev0001c2o.rwlb.rds.aliyuncs.com:5432/my_ai_agent # 请改为您本地的数据库地址
+    username: my_user # 请改为您本地的数据库用户名
+    password: Wodetian_2333 # 请改为您本地的数据库密码
+# searchApi
+search-api:
+  api-key: FgozD7Zn5r6tAmtFMVEw4ise
