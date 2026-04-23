@@ -13,3 +13,9 @@ spring:
 # searchApi
 search-api:
   api-key: FgozD7Zn5r6tAmtFMVEw4ise
+mail:
+  host: smtp.qq.com
+  port: 465
+  from: 2768543172@qq.com
+  pass: funxnsvhlqbvdchj   # QQ 邮箱授权码，而非登录密码
+

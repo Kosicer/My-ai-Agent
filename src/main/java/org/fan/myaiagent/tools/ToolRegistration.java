@@ -15,6 +15,15 @@ public class ToolRegistration {
     @Value("${search-api.api-key}")
     private String searchApiKey;
 
+    @Value("${mail.host}")
+    String host;
+    @Value("${mail.port}")
+    int port;
+    @Value("${mail.from}")
+    String from;
+    @Value("${mail.pass}")
+    String pass;
+
     @Bean
     public ToolCallback[] allTools() {
         FileOperationTool fileOperationTool = new FileOperationTool();
@@ -24,6 +33,8 @@ public class ToolRegistration {
         TerminalOperationTool terminalOperationTool = new TerminalOperationTool();
         PDFGenerationTool pdfGenerationTool = new PDFGenerationTool();
         MarkdownGenerationTool markdownGenerationTool = new MarkdownGenerationTool();
+
+        MailSendTool mailSendTool = new MailSendTool(host, port, from, pass);
 //        TerminateTool terminateTool = new TerminateTool();
         return ToolCallbacks.from(
                 fileOperationTool,
@@ -32,7 +43,8 @@ public class ToolRegistration {
                 resourceDownloadTool,
                 terminalOperationTool,
                 pdfGenerationTool,
-                markdownGenerationTool
+                markdownGenerationTool,
+                mailSendTool
 //                terminateTool
         );
     }
