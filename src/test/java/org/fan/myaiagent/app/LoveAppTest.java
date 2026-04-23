@@ -59,7 +59,7 @@ class LoveAppTest {
     @Test
     void doChatWithTools() {
         // 测试联网搜索问题的答案
-//        testMessage("周末想带女朋友去上海约会，推荐几个适合情侣的小众打卡地？");
+        testMessage("周末想带女朋友去上海约会，推荐几个适合情侣的小众打卡地？");
 
         // 测试网页抓取：恋爱案例分析 这个测试容易超Token窗口量
 //        testMessage("最近和对象吵架了，看看编程导航网站（codefather.cn）的其他情侣是怎么解决矛盾的？");
@@ -77,7 +77,7 @@ class LoveAppTest {
 //        testMessage("生成一份‘七夕约会计划’PDF，包含餐厅预订、活动流程和礼物清单");
 
         // 测试 Markdown 生成
-        testMessage("生成一份‘马云介绍’Markdown，包含马云的简介、成就和名言");
+//        testMessage("生成一份‘马云介绍’Markdown，包含马云的简介、成就和名言");
 
     }
     private void testMessage(String message) {

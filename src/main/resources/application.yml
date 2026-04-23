@@ -38,6 +38,6 @@ server:
     setting:
       language: zh_cn
       # Advisor 的打印级别配置
-#logging:
-#  level:
-#    org.springframework.ai.chat.client.advisor.MyLoggerAdvisor: debug
+logging:
+  level:
+    org.springframework.ai: debug
