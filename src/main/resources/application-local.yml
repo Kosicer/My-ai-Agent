@@ -18,4 +18,9 @@ mail:
   port: 465
   from: 2768543172@qq.com
   pass: funxnsvhlqbvdchj   # QQ 邮箱授权码，而非登录密码
-
+# MCP Servers 敏感配置
+amap:
+  maps:
+    api-key: 5d3bca65fdc7e6ec66573141adf8a75b  # 您原有的高德API Key
+pexels:
+  api-key: zuG7MUYcXcrSFka9URumH3vUZd3lbK7gdznZjJNo3wLMAVYfpvVHQ1Z2  # 您原有的Pexels API Key

@@ -7,7 +7,23 @@
         "@amap/amap-maps-mcp-server"
       ],
       "env": {
-        "AMAP_MAPS_API_KEY": "356b76b9be4853ec4600bea3b3a63df7"
+        "AMAP_MAPS_API_KEY": "${AMAP_MAPS_API_KEY:}"
+      }
+    },
+    "my-image-search-mcp-server": {
+      "command": "java",
+      "args": [
+        "-Dspring.ai.mcp.server.stdio=true",
+
+        "-Dspring.profiles.active=sse",
+
+        "-Dspring.main.web-application-type=none",
+        "-Dlogging.pattern.console=",
+        "-jar",
+        "my-image-search-mcp-server/target/my-image-search-mcp-server-0.0.1-SNAPSHOT.jar"
+      ],
+      "env": {
+        "PEXELS_API_KEY": "${PEXELS_API_KEY:}"
       }
     }
   }

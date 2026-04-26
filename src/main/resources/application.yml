@@ -1,4 +1,7 @@
 spring:
+  # 在 application.yml 中添加以下属性映射：
+  AMAP_MAPS_API_KEY: ${amap.maps.api-key:}
+  PEXELS_API_KEY: ${pexels.api-key:}
   application:
     name: my-ai-agent
   profiles:
@@ -18,8 +21,12 @@ spring:
         max-document-batch-size: 10000
     mcp:
       client:
-        stdio:
-          servers-configuration: classpath:mcp-servers.json
+#        stdio:
+#          servers-configuration: classpath:mcp-servers.json
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8127
 server:
   port: 8123
   servlet:

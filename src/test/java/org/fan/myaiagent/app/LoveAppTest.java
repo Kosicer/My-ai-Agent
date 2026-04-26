@@ -88,9 +88,22 @@ class LoveAppTest {
 
     @Test
     void doChatWithMcp() {
+        //测试地图 MCP
+//        String chatId = UUID.randomUUID().toString();
+//        String message = "我的另一半居住在上海静安区，请帮我找到 5 公里内合适的约会地点";
+//        String answer = loveApp.doChatWithMcp(message, chatId);
+//        Assertions.assertNotNull(answer);
+        // 测试搜图 MCP
         String chatId = UUID.randomUUID().toString();
-        String message = "我的另一半居住在上海静安区，请帮我找到 5 公里内合适的约会地点";
+        String message ="帮我搜索一张情侣热恋的图片";
         String answer = loveApp.doChatWithMcp(message, chatId);
+        //MCP 两种调用方式
+        //1. stdio 调用
+        // jar包打包好后，application.yml 中配置stdio -> 配置mcp-servers.json  api完成后，直接启动测试
+        //2. sse 调用
+        // application.yml 中配置sse -> 配置mcp-servers.json  api
+        // 调试启动 my-image-search-mcp-server 中的MyImageSearchMcpServerApplication
+        //启动测试
         Assertions.assertNotNull(answer);
     }
 }
