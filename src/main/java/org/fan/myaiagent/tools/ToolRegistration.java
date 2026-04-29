@@ -35,7 +35,7 @@ public class ToolRegistration {
         MarkdownGenerationTool markdownGenerationTool = new MarkdownGenerationTool();
 
         MailSendTool mailSendTool = new MailSendTool(host, port, from, pass);
-//        TerminateTool terminateTool = new TerminateTool();
+        TerminateTool terminateTool = new TerminateTool();
         return ToolCallbacks.from(
                 fileOperationTool,
                 webSearchTool,
@@ -44,8 +44,8 @@ public class ToolRegistration {
                 terminalOperationTool,
                 pdfGenerationTool,
                 markdownGenerationTool,
-                mailSendTool
-//                terminateTool
+                mailSendTool,
+                terminateTool
         );
     }
 }
