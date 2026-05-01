@@ -2,16 +2,23 @@ import { ref } from 'vue'
 import { sseRequest } from '../api'
 
 export function useChat(sseUrl, extraParams = {}, options = {}) {
-  const { chunkSeparator = '' } = options
+  const { chunkSeparator = '', multiBubble = false } = options
   const messages = ref([])
   const isLoading = ref(false)
   let controller = null
+
+  function removeTrailingPlaceholder() {
+    const last = messages.value[messages.value.length - 1]
+    if (last && last._placeholder) {
+      messages.value.pop()
+    }
+  }
 
   function sendMessage(text) {
     if (!text.trim() || isLoading.value) return
 
     messages.value.push({ role: 'user', content: text, id: Date.now() })
-    messages.value.push({ role: 'ai', content: '', id: Date.now() + 1 })
+    messages.value.push({ role: 'ai', content: '', id: Date.now() + 1, _placeholder: multiBubble })
 
     isLoading.value = true
 
@@ -21,16 +28,29 @@ export function useChat(sseUrl, extraParams = {}, options = {}) {
       sseUrl,
       params,
       (data) => {
-        const last = messages.value[messages.value.length - 1]
-        if (last && last.role === 'ai') {
-          if (last.content && chunkSeparator) {
-            last.content += chunkSeparator + data
-          } else {
-            last.content += data
+        if (multiBubble) {
+          const last = messages.value[messages.value.length - 1]
+          if (last && last._placeholder) {
+            last.content = data
+            delete last._placeholder
+            // 推入新的占位气泡，用于展示步骤间的 typing 动画
+            messages.value.push({ role: 'ai', content: '', id: Date.now(), _placeholder: true })
+          }
+        } else {
+          const last = messages.value[messages.value.length - 1]
+          if (last && last.role === 'ai') {
+            if (last.content && chunkSeparator) {
+              last.content += chunkSeparator + data
+            } else {
+              last.content += data
+            }
           }
         }
       },
       (err) => {
+        if (multiBubble) {
+          removeTrailingPlaceholder()
+        }
         const last = messages.value[messages.value.length - 1]
         if (last && last.role === 'ai' && !last.content) {
           last.content = '请求失败，请重试'
@@ -39,6 +59,9 @@ export function useChat(sseUrl, extraParams = {}, options = {}) {
         console.error('SSE error:', err)
       },
       () => {
+        if (multiBubble) {
+          removeTrailingPlaceholder()
+        }
         isLoading.value = false
       }
     )
@@ -46,6 +69,9 @@ export function useChat(sseUrl, extraParams = {}, options = {}) {
 
   function stopGeneration() {
     controller?.abort()
+    if (multiBubble) {
+      removeTrailingPlaceholder()
+    }
     isLoading.value = false
   }
 
