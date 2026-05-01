@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npx vite *)",
+      "Bash(git -C my-ai-agent-frontend status --short --ignored)",
+      "Bash(git status *)"
+    ]
+  }
+}
