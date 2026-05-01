@@ -1,7 +1,8 @@
 import { ref } from 'vue'
 import { sseRequest } from '../api'
 
-export function useChat(sseUrl, extraParams = {}) {
+export function useChat(sseUrl, extraParams = {}, options = {}) {
+  const { chunkSeparator = '' } = options
   const messages = ref([])
   const isLoading = ref(false)
   let controller = null
@@ -20,10 +21,13 @@ export function useChat(sseUrl, extraParams = {}) {
       sseUrl,
       params,
       (data) => {
-        // 通过 messages.value 访问，走 Vue3 Proxy 响应式
         const last = messages.value[messages.value.length - 1]
         if (last && last.role === 'ai') {
-          last.content += data
+          if (last.content && chunkSeparator) {
+            last.content += chunkSeparator + data
+          } else {
+            last.content += data
+          }
         }
       },
       (err) => {
