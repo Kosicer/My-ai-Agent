@@ -41,9 +41,9 @@
       <textarea
         v-model="inputText"
         @keydown.enter.exact.prevent="handleSend"
+        @input="autoResize"
         :placeholder="isLoading ? 'AI 回复中...' : '输入消息，Enter 发送，Shift+Enter 换行'"
         :disabled="isLoading"
-        rows="1"
         ref="inputRef"
       ></textarea>
       <button
@@ -86,11 +86,24 @@ const inputText = ref('')
 const msgContainer = ref(null)
 const inputRef = ref(null)
 
+function autoResize() {
+  const el = inputRef.value
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = el.scrollHeight + 'px'
+}
+
 function handleSend() {
   const text = inputText.value.trim()
   if (!text || isLoading.value) return
   sendMessage(text)
   inputText.value = ''
+  // 发送后重置输入框高度
+  nextTick(() => {
+    if (inputRef.value) {
+      inputRef.value.style.height = 'auto'
+    }
+  })
 }
 
 function scrollToBottom() {

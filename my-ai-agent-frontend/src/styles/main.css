@@ -166,8 +166,6 @@ html, body, #app {
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
-  max-width: 860px;
-  margin: 0 auto;
   background: var(--surface);
 }
 
@@ -387,8 +385,9 @@ html, body, #app {
   outline: none;
   font-family: inherit;
   line-height: 1.5;
-  max-height: 120px;
-  transition: border-color 0.2s;
+  max-height: 200px;
+  overflow-y: auto;
+  transition: border-color 0.2s, height 0.1s;
   background: #f9fafb;
 }
 
@@ -461,10 +460,6 @@ html, body, #app {
 
   .app-card-body h2 {
     font-size: 16px;
-  }
-
-  .chat-room {
-    max-width: 100%;
   }
 
   .chat-messages {
