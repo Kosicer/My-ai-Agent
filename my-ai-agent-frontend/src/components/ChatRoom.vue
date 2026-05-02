@@ -1,8 +1,8 @@
 <template>
-  <div class="chat-room">
+  <div class="chat-room" role="main" :aria-label="`${title} 聊天室`" :style="{ '--chat-accent': accent, '--chat-accent-glow': accentGlow }">
     <header class="chat-header">
-      <router-link to="/" class="back-btn" title="返回首页">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <router-link to="/" class="back-btn" title="返回首页" aria-label="返回首页">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       </router-link>
       <div class="header-avatar" :style="{ background: avatarBg }">{{ avatar }}</div>
       <div class="header-info">
@@ -74,7 +74,9 @@ const props = defineProps({
   extraParams: { type: Object, default: () => ({}) },
   chunkSeparator: { type: String, default: '' },
   multiBubble: { type: Boolean, default: false },
-  transformChunk: { type: Function, default: null }
+  transformChunk: { type: Function, default: null },
+  accent: { type: String, default: '#4f6ef7' },
+  accentGlow: { type: String, default: 'rgba(79,110,247,0.25)' }
 })
 
 const { messages, isLoading, sendMessage, stopGeneration } = useChat(
