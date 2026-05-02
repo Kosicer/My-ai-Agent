@@ -2,7 +2,7 @@ import { ref } from 'vue'
 import { sseRequest } from '../api'
 
 export function useChat(sseUrl, extraParams = {}, options = {}) {
-  const { chunkSeparator = '', multiBubble = false } = options
+  const { chunkSeparator = '', multiBubble = false, transformChunk = null } = options
   const messages = ref([])
   const isLoading = ref(false)
   let controller = null
@@ -12,6 +12,10 @@ export function useChat(sseUrl, extraParams = {}, options = {}) {
     if (last && last._placeholder) {
       messages.value.pop()
     }
+  }
+
+  function processData(raw) {
+    return transformChunk ? transformChunk(raw) : raw
   }
 
   function sendMessage(text) {
@@ -28,21 +32,21 @@ export function useChat(sseUrl, extraParams = {}, options = {}) {
       sseUrl,
       params,
       (data) => {
+        const processed = processData(data)
         if (multiBubble) {
           const last = messages.value[messages.value.length - 1]
           if (last && last._placeholder) {
-            last.content = data
+            last.content = processed
             delete last._placeholder
-            // 推入新的占位气泡，用于展示步骤间的 typing 动画
             messages.value.push({ role: 'ai', content: '', id: Date.now(), _placeholder: true })
           }
         } else {
           const last = messages.value[messages.value.length - 1]
           if (last && last.role === 'ai') {
             if (last.content && chunkSeparator) {
-              last.content += chunkSeparator + data
+              last.content += chunkSeparator + processed
             } else {
-              last.content += data
+              last.content += processed
             }
           }
         }

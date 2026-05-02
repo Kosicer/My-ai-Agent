@@ -73,13 +73,18 @@ const props = defineProps({
   sseUrl: { type: String, required: true },
   extraParams: { type: Object, default: () => ({}) },
   chunkSeparator: { type: String, default: '' },
-  multiBubble: { type: Boolean, default: false }
+  multiBubble: { type: Boolean, default: false },
+  transformChunk: { type: Function, default: null }
 })
 
 const { messages, isLoading, sendMessage, stopGeneration } = useChat(
   props.sseUrl,
   props.extraParams,
-  { chunkSeparator: props.chunkSeparator, multiBubble: props.multiBubble }
+  {
+    chunkSeparator: props.chunkSeparator,
+    multiBubble: props.multiBubble,
+    transformChunk: props.transformChunk
+  }
 )
 
 const inputText = ref('')
