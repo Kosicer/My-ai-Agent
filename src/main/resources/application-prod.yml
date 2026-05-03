@@ -1,0 +1,32 @@
+# ============================================================
+# 生产环境配置 — 所有敏感值通过环境变量注入
+# 在微信云托管控制台 → 服务设置 → 环境变量 中配置
+# ============================================================
+spring:
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY}
+      chat:
+        options:
+          model: qwen-plus
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:my_ai_agent}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+search-api:
+  api-key: ${SEARCH_API_KEY}
+
+mail:
+  host: ${MAIL_HOST:smtp.qq.com}
+  port: ${MAIL_PORT:465}
+  from: ${MAIL_FROM}
+  pass: ${MAIL_PASS}
+
+amap:
+  maps:
+    api-key: ${AMAP_MAPS_API_KEY}
+
+pexels:
+  api-key: ${PEXELS_API_KEY}
