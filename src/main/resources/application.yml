@@ -19,18 +19,17 @@ spring:
         dimensions: 1536
         distance-type: COSINE_DISTANCE
         max-document-batch-size: 10000
-    mcp:
-      client:
+#mcp临时注释，方便调试
+#    mcp:
+#      client:
 #        stdio:
 #          servers-configuration: classpath:mcp-servers.json
-        sse:
-          connections:
-            server1:
-              url: http://localhost:8127
+#        sse:
+#          connections:
+#            server1:
+#              url: http://localhost:8127
 server:
   port: 8123
-  servlet:
-    context-path: /api
   # springdoc-openapi
   springdoc:
     swagger-ui:

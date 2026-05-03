@@ -5,7 +5,19 @@
       "Bash(npm install *)",
       "Bash(npx vite *)",
       "Bash(git -C my-ai-agent-frontend status --short --ignored)",
-      "Bash(git status *)"
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(ls -la .dockerignore)",
+      "Bash(ls -la src/main/resources/application-prod.yml)",
+      "Bash(ls -la src/main/resources/application-prod.yaml)",
+      "Bash(git add *)",
+      "Bash(git check-ignore *)",
+      "Bash(unzip -l my-ai-agent.zip)",
+      "Bash(unzip -p my-ai-agent.zip Dockerfile)",
+      "Bash(git reset *)",
+      "Bash(git checkout *)",
+      "Bash(rm -f .dockerignore src/main/resources/application-prod.yml)",
+      "Bash(npm run *)"
     ]
   }
 }

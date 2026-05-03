@@ -35,3 +35,5 @@ build/
 
 ### VS Code ###
 .vscode/
+### Prod secrets — DO NOT commit any file with real keys ###
+application-prod-secrets.yml
